@@ -1,0 +1,11 @@
+import Theme from "../theme";
+import { login } from "../actions";
+import { requireUser } from "../../lib/auth";
+import Show from "../show";
+export default async function Page({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
+  
+  const { e } = await searchParams;
+  return <main className="max-w-sm mx-auto p-6 min-h-dvh grid content-center"><h1 className="text-[26px] font-bold mb-4">Вход</h1>
+    {e && <p role="alert">{e}</p>}
+    <form action={login}><Show><input name="login" aria-label="Логин" placeholder="Логин" autoCapitalize="none" required /><input name="password" type="password" aria-label="Пароль" placeholder="Пароль" required /></Show><button>Войти</button></form><Theme /></main>;
+}
